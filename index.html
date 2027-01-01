@@ -297,6 +297,7 @@
   .day-label { font-weight: 600; font-size: 0.875rem; }
 
   td.name-cell { text-align: center; }
+  .pill-stack { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
   td.name-cell label {
     display: inline-flex; align-items: center; gap: 0.35rem;
     padding: 0.3rem 0.75rem; border-radius: 999px;
@@ -308,30 +309,38 @@
   td.name-cell label:hover { box-shadow: 0 0 0 2px var(--car-dot); }
 
   /* Dimming */
-  #p-romelyn:checked ~ .tab-content td.name-cell label,
+  #p-nene:checked ~ .tab-content td.name-cell label,
   #p-athena:checked  ~ .tab-content td.name-cell label,
   #p-jessie:checked  ~ .tab-content td.name-cell label,
-  #p-mila:checked    ~ .tab-content td.name-cell label { opacity: 0.18; }
+  #p-mila:checked    ~ .tab-content td.name-cell label,
+  #p-reah:checked    ~ .tab-content td.name-cell label,
+  #p-emelyn:checked    ~ .tab-content td.name-cell label { opacity: 0.18; }
 
   /* Highlight */
-  #p-romelyn:checked ~ .tab-content td.name-cell label[for="p-romelyn"],
+  #p-nene:checked ~ .tab-content td.name-cell label[for="p-nene"],
   #p-athena:checked  ~ .tab-content td.name-cell label[for="p-athena"],
   #p-jessie:checked  ~ .tab-content td.name-cell label[for="p-jessie"],
-  #p-mila:checked    ~ .tab-content td.name-cell label[for="p-mila"] {
+  #p-mila:checked    ~ .tab-content td.name-cell label[for="p-mila"],
+  #p-reah:checked    ~ .tab-content td.name-cell label[for="p-reah"],
+  #p-emelyn:checked    ~ .tab-content td.name-cell label[for="p-emelyn"] {
     opacity: 1; box-shadow: 0 0 0 2.5px var(--car-dot); transform: scale(1.07);
   }
 
   /* Row highlight */
-  #p-romelyn:checked ~ .tab-content tr:has(label[for="p-romelyn"]) td,
+  #p-nene:checked ~ .tab-content tr:has(label[for="p-nene"]) td,
   #p-athena:checked  ~ .tab-content tr:has(label[for="p-athena"]) td,
   #p-jessie:checked  ~ .tab-content tr:has(label[for="p-jessie"]) td,
-  #p-mila:checked    ~ .tab-content tr:has(label[for="p-mila"]) td { background: #fffbe6 !important; }
+  #p-mila:checked    ~ .tab-content tr:has(label[for="p-mila"]) td,
+  #p-reah:checked    ~ .tab-content tr:has(label[for="p-reah"]) td,
+  #p-emelyn:checked    ~ .tab-content tr:has(label[for="p-emelyn"]) td { background: #fffbe6 !important; }
 
   /* Selector ring */
-  #p-romelyn:checked ~ .tab-content .selector label[for="p-romelyn"],
+  #p-nene:checked ~ .tab-content .selector label[for="p-nene"],
   #p-athena:checked  ~ .tab-content .selector label[for="p-athena"],
   #p-jessie:checked  ~ .tab-content .selector label[for="p-jessie"],
-  #p-mila:checked    ~ .tab-content .selector label[for="p-mila"] {
+  #p-mila:checked    ~ .tab-content .selector label[for="p-mila"],
+  #p-reah:checked    ~ .tab-content .selector label[for="p-reah"],
+  #p-emelyn:checked    ~ .tab-content .selector label[for="p-emelyn"] {
     border-color: var(--car-dot); box-shadow: 0 0 0 2px var(--car-dot);
   }
 
@@ -531,10 +540,12 @@
 
   <!-- Parent highlight radios -->
   <input class="parent-radio" type="radio" name="parent" id="p-all" checked>
-  <input class="parent-radio" type="radio" name="parent" id="p-romelyn">
+  <input class="parent-radio" type="radio" name="parent" id="p-nene">
   <input class="parent-radio" type="radio" name="parent" id="p-athena">
   <input class="parent-radio" type="radio" name="parent" id="p-jessie">
   <input class="parent-radio" type="radio" name="parent" id="p-mila">
+  <input class="parent-radio" type="radio" name="parent" id="p-reah">
+  <input class="parent-radio" type="radio" name="parent" id="p-emelyn">
 
   <div class="tab-bar">
     <label for="tab-rota">📅 Rota</label>
@@ -552,10 +563,14 @@
       <p class="hint-bar">Tap a name to highlight their shifts.</p>
       <div class="selector">
         <div class="selector-row">
-          <label for="p-romelyn" class="car"><span class="dot"></span>Romelyn</label>
-          <label for="p-athena"  class="car"><span class="dot"></span>Athena</label>
-          <label for="p-jessie"  class="car"><span class="dot"></span>Jessie</label>
-          <label for="p-mila"    class="car"><span class="dot"></span>Mila</label>
+          <label for="p-athena" class="car"><span class="dot"></span>Athena</label>
+          <label for="p-emelyn" class="car"><span class="dot"></span>Emelyn</label>
+          <label for="p-jessie" class="car"><span class="dot"></span>Jessie</label>
+        </div>
+        <div class="selector-row">
+          <label for="p-mila" class="car"><span class="dot"></span>Mila</label>
+          <label for="p-nene" class="car"><span class="dot"></span>Nene</label>
+          <label for="p-reah" class="car"><span class="dot"></span>Reah</label>
         </div>
         <div class="selector-row">
           <label for="p-all" class="show-all">✕ Show all</label>
@@ -578,7 +593,7 @@
             </div>
           </div>
           <div class="tl-row">
-            <div class="tl-time">7:40</div>
+            <div class="tl-time">7:35</div>
             <div class="tl-left"><div class="tl-dot am"></div><div class="tl-line"></div></div>
             <div class="tl-body">
               <div class="tl-title">School bus departs</div>
@@ -627,7 +642,7 @@
             <div class="tl-time">3:30</div>
             <div class="tl-left"><div class="tl-dot pm"></div><div class="tl-line"></div></div>
             <div class="tl-body">
-              <div class="tl-title">Rory &amp; Saria finish at PAC</div>
+              <div class="tl-title">Rory, Saria and Arjun finish at PAC</div>
               <div class="tl-desc">Wait at PAC Building until all children are collected</div>
             </div>
           </div>
@@ -670,7 +685,7 @@
             <div class="loc-icon">🏠</div>
             <div class="loc-body">
               <div class="loc-name">Caribbean at Keppel Bay</div>
-              <div class="loc-desc">Pickup &amp; drop-off point · Cheers, B1 car park · 7:40am / ~4:10pm</div>
+              <div class="loc-desc">Pickup &amp; drop-off point · Cheers, B1 car park · 7:35am / ~4:10pm</div>
               <div class="loc-link">Open in Google Maps <span class="loc-arrow">↗</span></div>
             </div>
           </a>
@@ -702,7 +717,7 @@
           <div class="loc-icon">☀️</div>
           <div class="loc-body">
             <div class="loc-name">Caribbean Condo → Dulwich DUCKS</div>
-            <div class="loc-desc">Departs 7:40am · ~30 min journey</div>
+            <div class="loc-desc">Departs 7:35am · ~30 min journey</div>
             <div class="loc-link">Get directions ↗</div>
           </div>
         </a>
@@ -737,7 +752,7 @@
             <div class="rule-icon">📆</div>
             <div class="rule-text">
               <strong>Helper schedule</strong>
-              Each helper does 5 shifts per fortnight. Athena only does afternoon pickups, the other helpers rotate.
+              Each helper does 5 shifts per 3-week rotation. Athena only does afternoon pickups and Emelyn cannot do Thursdays. The other helpers rotate.
             </div>
           </div>
           <div class="rule-item">
@@ -750,8 +765,8 @@
           <div class="rule-item">
             <div class="rule-icon">☀️</div>
             <div class="rule-text">
-              <strong>Morning pickup: 7:40am</strong>
-              Be at the Cheers shop in the B1 car park by 7:30am. Bus departs at 7:40am sharp.
+              <strong>Morning pickup: 7:35am</strong>
+              Be at the Cheers shop in the B1 car park by 7:30am. Bus departs at 7:35am sharp.
             </div>
           </div>
           <div class="rule-item">
@@ -766,7 +781,7 @@
             <div class="rule-icon">🌆</div>
             <div class="rule-text">
               <strong>Afternoon collection: from 3:00pm</strong>
-              Make your own way to DUCKS by 3:00pm. Collect DUCKS kids at 3:20pm, walk to PAC Building and wait for Rory &amp; Saria at 3:30pm. Once all kids collected, call the bus via WhatsApp. Aim to leave ~3:40pm, back at condo ~4:10pm.
+              Make your own way to DUCKS by 3:00pm. Collect DUCKS kids at 3:20pm, walk to PAC Building and wait for Rory, Saria and Arjun at 3:30pm. Once all kids collected, call the bus via WhatsApp. Aim to leave ~3:40pm, back at condo ~4:10pm.
             </div>
           </div>
           <div class="rule-item">
@@ -807,12 +822,22 @@
               <tr>
                 <td><span class="parent-pill"><span class="dot"></span>Jin</span></td>
                 <td><span class="child-name">Benji</span></td>
-                <td><span class="aunty-name">Romelyn</span></td>
+                <td><span class="aunty-name">Nene</span></td>
               </tr>
               <tr>
                 <td><span class="parent-pill"><span class="dot"></span>Shivali</span></td>
                 <td><span class="child-name">Jahan</span></td>
                 <td><span class="aunty-name">Athena</span></td>
+              </tr>
+              <tr>
+                <td><span class="parent-pill"><span class="dot"></span>Shubhra</span></td>
+                <td><span class="child-name">Ira &amp; Arjun</span></td>
+                <td><span class="aunty-name">Emelyn</span></td>
+              </tr>
+              <tr>
+                <td><span class="parent-pill"><span class="dot"></span>Sophy</span></td>
+                <td><span class="child-name">YouNan</span></td>
+                <td><span class="aunty-name">Reah</span></td>
               </tr>
             </tbody>
           </table>
@@ -833,8 +858,8 @@
             <tbody>
               <tr>
                 <td><span class="child-name">Fitry</span></td>
-                <td><span class="aunty-name">Toyota Noah</span></td>
-                <td><span class="aunty-name">PC9489J</span></td>
+                <td><span class="aunty-name">White Van</span></td>
+                <td><span class="aunty-name">TBC</span></td>
               </tr>
             </tbody>
           </table>
@@ -1100,23 +1125,12 @@
   // Both am and pm must be specified. Delete old entries once the date has passed.
   // Example: '2026-09-15': { am: 'jessie', pm: 'mila' },
   const OVERRIDES = {
-    '2026-08-24': { am: 'mila',    pm: 'jessie'  },
-    '2026-08-25': { am: 'romelyn', pm:  'athena'  },
-    '2026-11-16': { am: 'athena',    pm: 'romelyn'  },
-    '2026-11-17': { am: 'athena',    pm: 'athena'  },
-    '2026-11-20': { am: 'athena',    pm: 'mila'  },
-    '2026-11-23': { am: 'mila',    pm: 'romelyn'  },
-    '2026-11-25': { am: 'mila',    pm: 'romelyn'  },
-    '2026-11-27': { am: 'jessie',    pm: 'mila'  },
-    '2026-12-01': { am: 'romelyn',    pm: 'mila'  },
-    '2026-12-08': { am: 'mila',    pm: 'jessie'  },
-    '2026-12-09': { am: 'jessie',    pm: 'athena'  },
   };
 
   // ── Schedule data ──────────────────────────────────────────────
   // Intro week: fixed Tue-Fri 18-21 Aug 2026
   const INTRO = [
-    { date: new Date(2026, 7, 18), dayName: 'Tue', am: 'romelyn', pm: 'romelyn' },
+    { date: new Date(2026, 7, 18), dayName: 'Tue', am: 'nene', pm: 'nene' },
     { date: new Date(2026, 7, 19), dayName: 'Wed', am: 'athena',  pm: 'athena'  },
     { date: new Date(2026, 7, 20), dayName: 'Thu', am: 'jessie',  pm: 'jessie'  },
     { date: new Date(2026, 7, 21), dayName: 'Fri', am: 'mila',    pm: 'mila'    },
@@ -1127,15 +1141,15 @@
   const PATTERN = [
     // Week A
     { wi: 0, day: 'Mon', am: 'mila',    pm: 'athena'  },
-    { wi: 1, day: 'Tue', am: 'romelyn', pm: 'jessie'  },
+    { wi: 1, day: 'Tue', am: 'nene', pm: 'jessie'  },
     { wi: 2, day: 'Wed', am: 'mila',    pm: 'athena'  },
-    { wi: 3, day: 'Thu', am: 'jessie',  pm: 'romelyn' },
+    { wi: 3, day: 'Thu', am: 'jessie',  pm: 'nene' },
     { wi: 4, day: 'Fri', am: 'jessie',  pm: 'athena'  },
     // Week B
-    { wi: 5, day: 'Mon', am: 'mila',    pm: 'romelyn' },
-    { wi: 6, day: 'Tue', am: 'romelyn', pm: 'athena'  },
+    { wi: 5, day: 'Mon', am: 'mila',    pm: 'nene' },
+    { wi: 6, day: 'Tue', am: 'nene', pm: 'athena'  },
     { wi: 7, day: 'Wed', am: 'mila',    pm: 'jessie'  },
-    { wi: 8, day: 'Thu', am: 'romelyn', pm: 'athena'  },
+    { wi: 8, day: 'Thu', am: 'nene', pm: 'athena'  },
     { wi: 9, day: 'Fri', am: 'jessie',  pm: 'mila'    },
   ];
 
@@ -1152,6 +1166,43 @@
     new Date(2027,  1,  8),  // Lunar NY / school holiday (8–12 Feb)
     new Date(2027,  2, 29),  // Easter week 1 (29 Mar – 2 Apr)
     new Date(2027,  3,  5),  // Easter week 2 (5–9 Apr)
+  ];
+
+  // ── Term 2 bespoke start (two helpers per journey) ─────────────
+  // Mon 4 Jan is a no-school day. Keyed by ISO date.
+  const BESPOKE = {
+    '2027-01-05': { am: ['emelyn','mila'], pm: ['athena','reah'] },
+    '2027-01-06': { am: ['mila','jessie'], pm: ['athena','emelyn'] },
+    '2027-01-07': { am: ['reah','jessie'], pm: ['athena','mila'] },
+    '2027-01-08': { am: ['reah','mila'], pm: ['athena','jessie'] },
+    '2027-01-11': { am: ['nene','emelyn'], pm: ['athena','nene'] },
+    '2027-01-12': { am: ['nene','jessie'], pm: ['athena','emelyn'] },
+    '2027-01-13': { am: ['nene','emelyn'], pm: ['reah','mila'] },
+    '2027-01-14': { am: ['mila','reah'], pm: ['nene','jessie'] },
+    '2027-01-15': { am: ['nene','reah'], pm: ['jessie','emelyn'] },
+  };
+
+  // ── Standard 3-week rotation from Mon 18 Jan 2027 ──────────────
+  const ROTATION_START = new Date(2027, 0, 18);
+  const PATTERN3 = [
+    // Week 1
+    { day: 'Mon', am: 'nene', pm: 'athena'  },
+    { day: 'Tue', am: 'mila',    pm: 'emelyn'  },
+    { day: 'Wed', am: 'reah',    pm: 'nene' },
+    { day: 'Thu', am: 'jessie',  pm: 'athena'  },
+    { day: 'Fri', am: 'emelyn',  pm: 'jessie'  },
+    // Week 2
+    { day: 'Mon', am: 'jessie',  pm: 'reah'    },
+    { day: 'Tue', am: 'emelyn',  pm: 'athena'  },
+    { day: 'Wed', am: 'nene', pm: 'mila'    },
+    { day: 'Thu', am: 'reah',    pm: 'nene' },
+    { day: 'Fri', am: 'mila',    pm: 'athena'  },
+    // Week 3
+    { day: 'Mon', am: 'emelyn',  pm: 'jessie'  },
+    { day: 'Tue', am: 'nene', pm: 'emelyn'  },
+    { day: 'Wed', am: 'jessie',  pm: 'athena'  },
+    { day: 'Thu', am: 'reah',    pm: 'mila'    },
+    { day: 'Fri', am: 'mila',    pm: 'reah'    },
   ];
 
   // ── Helpers ────────────────────────────────────────────────────
@@ -1182,6 +1233,9 @@
   }
 
   function pill(helper) {
+    if (Array.isArray(helper)) {
+      return `<div class="pill-stack">${helper.map(pill).join('')}</div>`;
+    }
     const id = `p-${helper}`;
     const name = helper.charAt(0).toUpperCase() + helper.slice(1);
     return `<label for="${id}"><span class="dot"></span>${name}</label>`;
@@ -1205,6 +1259,25 @@
 
   // Given a Mon date, return array of 5 day objects for that week
   function rollingWeek(monDate) {
+    const names = ['Mon','Tue','Wed','Thu','Fri'];
+    // Bespoke Term 2 start weeks (two helpers per journey)
+    if (BESPOKE[isoDate(addDays(monDate, 1))]) {
+      return names.map((n, i) => {
+        const date = addDays(monDate, i);
+        const b = BESPOKE[isoDate(date)] || { am: '', pm: '' };
+        return { date, dayName: n, am: b.am, pm: b.pm };
+      });
+    }
+    // Standard 3-week rotation: holiday weeks don't count towards the cycle
+    if (midnight(monDate) >= midnight(ROTATION_START)) {
+      const weeks = Math.round((midnight(monDate) - midnight(ROTATION_START)) / 86400000 / 7);
+      const skipped = HOLIDAY_WEEKS.filter(hw =>
+        midnight(hw) >= midnight(ROTATION_START) && midnight(hw) < midnight(monDate)).length;
+      const cycle = (((weeks - skipped) % 3) + 3) % 3;
+      return PATTERN3.slice(cycle * 5, cycle * 5 + 5).map((p, i) => ({
+        date: addDays(monDate, i), dayName: p.day, am: p.am, pm: p.pm,
+      }));
+    }
     // Determine which fortnight offset this Monday is.
     // Holiday weeks (entire week off school) are excluded from the count so
     // the Week A / Week B cycle isn't disrupted by school closures.
@@ -1269,8 +1342,8 @@
     // Advance to the current or upcoming week
     while (addDays(mon, 4) < today) mon = addDays(mon, 7);
 
-    // Show up to 2 weeks
-    for (let w = 0; w < 2; w++) {
+    // Show up to 3 weeks
+    for (let w = 0; w < 3; w++) {
       const fri = addDays(mon, 4);
       if (mon > rollingEnd) break;
 
@@ -1370,4 +1443,3 @@
 </script>
 </body>
 </html>
-
